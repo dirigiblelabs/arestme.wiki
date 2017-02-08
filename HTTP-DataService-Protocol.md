@@ -4,9 +4,12 @@ Example: GET http://host/service/Customers
 Returns a JSON array of entities or empty array and HTTP code 200
 
 Query operators:
-- $expand: instructs the query to expand in the response each entity's associated entity sets if any. Valid values are none (interpreted as expand all), one or more valid association names as defined by this service ORM backend /todo: make this service metadata instead to decouple/.
+- $expand: instructs the query to expand in the response each entity's associated entity sets if any. Valid values are none (interpreted as expand all), one or more valid association names as defined by this service ORM backend /todo: make this service metadata instead to decouple/. Example: `myService.js?$expand=contacts`, which will expand inline in the returned entity the associated entities for contacts
 
-- $select: instructs the query to include only the listed entity properties in the response. Valid values are none (interpreted as select all), one or more valid property names as defined by this service ORM backend /todo: make this service metadata instead to decouple/. 
+- $select: instructs the query to include only the listed entity properties in the response. Valid values are none (interpreted as select all), one or more valid property names as defined by this service ORM backend /todo: make this service metadata instead to decouple/. Example: `myService.js?$select=name`, which will result in sql such as: `SELECT NAME FROM`(provided the name property maps to NAME in sql), and the returned entity will contain only the specified field' `{ name: ..}`. Note that if used together with $expand the returned entity will also include the ids used to join the expanded entities. 
+
+- $filter (_beta_): instructs the query to use LIKE operator for the provided fields instead of = . Valid value is a list of valid entity persistent field names with type String. Always goes in pair with a key-value query string entries for the fields included in $filter. The argument for the LIKE operation is the value of this pair with % wildcard appended at the end. Useful for clients using suggestions such as type-ahead UI controls. Example:
+`myservice.js?$filter=name&name=Shtu`, which will result in sql such as `NAME LIKE 'Shtu%'` (provided the name property maps to NAME in sql)
 
 2 Get entity:
 GET [collection endpoint]/{id}
