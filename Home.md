@@ -1,9 +1,11 @@
 If you want to create a REST service in Dirigible, you will need aRESTme. It will enable you to configure HTTP endpoints and handlers that will service them without all the boilerplate around this. 
 
+The key component in arestme is the `http` module (`arestme/http`). It provides all the basic functionality to create HTTP services however you like to design them. Another component called `data_service` (`arestme/data_service`) leverages `http` and introduces bindings between certain HTTP requests and data access objects with functions that can handle them. It introduces a standard for the design and access to a data service and removes the boilerplate around creating one. 
+Think of it somewhat as of the distant cousin of OData.
+
 The simplest HTTP service that you can create with aRESTme looks like this:
 <pre>
-var HttpController = require('arestme/http').HttpController;
-new HttpController().service();
+require('arestme/http').get().service();
 </pre>
 Congratulations! You've got a service now. If you save this code in a file `myservice.js` in a Dirigible project's `ScriptingServices` section, you can request it as HTTP resource: `GET /js/myservice.js` and it will service your request. 
 Check Dirigible's console (if you use the Web IDE look for Log Console or if running locally check the server's console). When you send a request you will see the following printed for you:
