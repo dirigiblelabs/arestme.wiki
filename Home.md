@@ -39,5 +39,4 @@ For full description of the capabilities of the module and reference how to use 
     </pre>
 
 ### arestme/data_service
-[`data_service`](https://github.com/dirigiblelabs/arestme/blob/master/arestme/ScriptingServices/arestme/data_service.js) (`arestme/data_service`) leverages `http` and introduces bindings between certain HTTP requests and data access objects with functions that can handle them. It introduces a standard protocol and design for a data service and removes the boilerplate around creating one. 
-Think of it somewhat as of the distant cousin of OData.
+[`data_service`](https://github.com/dirigiblelabs/arestme/blob/master/arestme/ScriptingServices/arestme/data_service.js) (`arestme/data_service`) leverages `http` introducing data access object bindings for the HTTP Data Service protocol. It introduces a standard protocol and design for a data service and removes the boilerplate around creating one.
