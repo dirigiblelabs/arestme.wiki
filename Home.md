@@ -39,4 +39,33 @@ For full description of the capabilities of the module and reference how to use 
     </pre>
 
 ### arestme/data_service
-[`data_service`](https://github.com/dirigiblelabs/arestme/blob/master/arestme/ScriptingServices/arestme/data_service.js) (`arestme/data_service`) leverages `http` introducing data access object bindings for the HTTP Data Service protocol. It introduces a standard protocol and design for a data service and removes the boilerplate around creating one.
+The [`data_service`](https://github.com/dirigiblelabs/arestme/blob/master/arestme/ScriptingServices/arestme/data_service.js) (`arestme/data_service`) leverages the `http` module by introducing data access object functions bindings for the HTTP Data Service protocol. It allows you to easily plugin handlers for the HTTP Data Service protocols and, using the defaults, to bind a Data Service to a DAO object such as those provided by the daoism project and use it as backend service.
+
+Example with DAO
+<pre>
+var MyDAO = function(){};
+MyDAO.prototype.list = function(){
+    return [{id:1, text:'topic 1'}, {id:2, text:'topic 2'}];
+};
+var svc = new DataService(new MyDAO())
+svc.service();
+
+Send an HTTP request for listing entity set (topics) entities (topic):
+GET /services/js/topics.js 
+It should return [{id:1, text:'topic 1'}, {id:2, text:'topic 2'}]
+</pre>
+
+For more extensive documentation and examples refer to [Data Service wiki](https://github.com/dirigiblelabs/arestme/wiki/3.-DataService).
+
+#### API
+* `DataService`
+
+    The constructor function of the DataService class. Creating a new instance of it an invoking its `service` method will service HTTP Data Service protocol requests.
+
+* `HandlersProvider`
+
+    The constructor function of the HandlersProvider class. It is intended for extensions only. For example how to extend, see `DAOHandlersProvider`.
+
+* `DAOHandlersProvider`
+
+    The constructor function of the DAOHandlersProvider class. It is provided public for customizations.
